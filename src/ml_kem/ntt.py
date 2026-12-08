@@ -66,3 +66,8 @@ def multiply_ntts(f: NttPolynomial, g: NttPolynomial) -> NttPolynomial:
             pow(ZETA, 2 * bit_reverse7(i) + 1, Q),
         )
     return h
+
+
+def ntt_add(f: NttPolynomial, g: NttPolynomial) -> NttPolynomial:
+    """T_q上の多項式を係数ごとに加算する"""
+    return NttPolynomial([(x + y) % Q for x, y in zip(f, g, strict=True)])
