@@ -34,3 +34,8 @@ class ParameterSet:
 ML_KEM_512: Final = ParameterSet(2, 3, 2, 10, 4)
 ML_KEM_768: Final = ParameterSet(3, 2, 2, 10, 4)
 ML_KEM_1024: Final = ParameterSet(4, 2, 2, 11, 5)
+
+
+def validate_parameter_set(params: ParameterSet) -> None:
+    if params not in (ML_KEM_512, ML_KEM_768, ML_KEM_1024):
+        raise ValueError("Invalid ParameterSet")
